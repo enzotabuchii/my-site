@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Chakra_Petch, Instrument_Sans } from "next/font/google";
-import "./globals.css";
-import Tracker from "@/components/Tracker";
+import { Chakra_Petch, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import "@/styles/base.css";
 
 const display = Chakra_Petch({
   subsets: ["latin"],
@@ -13,6 +12,13 @@ const display = Chakra_Petch({
 const texto = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-texto",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -32,18 +38,20 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#E4E8EC" },
-    { media: "(prefers-color-scheme: dark)", color: "#131922" },
+    { media: "(prefers-color-scheme: light)", color: "#E7EAEE" },
+    { media: "(prefers-color-scheme: dark)", color: "#10151D" },
   ],
 };
 
+const marcarJs = `document.documentElement.setAttribute("data-js","")`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${texto.variable}`}>
-      <body>
-        <Tracker />
-        {children}
-      </body>
+    <html lang="pt-BR" className={`${display.variable} ${texto.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: marcarJs }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

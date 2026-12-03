@@ -15,7 +15,7 @@ pnpm build && pnpm start
 pnpm typecheck
 ```
 
-Requer Node.js 20.9 ou mais novo.
+Requer Node.js 26.14.0 e pnpm 12.26.0 ou mais novos (veja `.nvmrc` e `engines` no `package.json`).
 
 ## Estrutura
 

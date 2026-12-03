@@ -1,0 +1,314 @@
+.braco {
+  margin: 0;
+  animation: surgir 1.1s var(--ease-saida) 0.4s both;
+}
+
+.braco-moldura {
+  position: relative;
+  border: 1px solid var(--regra);
+  border-radius: var(--raio-g);
+  background: var(--papel-2);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.braco-moldura:has(svg.ativo) {
+  border-color: var(--tinta);
+}
+
+.braco-barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--regra);
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+.braco-id {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.braco-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: none;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--regra);
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.braco-led {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--sinal);
+  box-shadow: 0 0 0 0 var(--sinal);
+  animation: led 1.6s ease-in-out infinite;
+}
+
+.braco-moldura:has([data-modo="manual"]) .braco-led {
+  background: var(--vivo);
+  animation-duration: 0.6s;
+}
+
+.braco-moldura:has([data-modo="portugal"]) .braco-led {
+  background: #da291c;
+}
+
+@keyframes led {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.braco svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.braco-canto {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--tinta-3);
+  border-style: solid;
+  pointer-events: none;
+  transition: border-color 0.3s ease, transform 0.4s var(--ease-mola);
+}
+
+.braco-canto-1 {
+  top: 2.6rem;
+  left: 0.6rem;
+  border-width: 2px 0 0 2px;
+}
+
+.braco-canto-2 {
+  top: 2.6rem;
+  right: 0.6rem;
+  border-width: 2px 2px 0 0;
+}
+
+.braco-canto-3 {
+  bottom: 0.6rem;
+  left: 0.6rem;
+  border-width: 0 0 2px 2px;
+}
+
+.braco-canto-4 {
+  bottom: 0.6rem;
+  right: 0.6rem;
+  border-width: 0 2px 2px 0;
+}
+
+.braco-moldura:has(svg.ativo) .braco-canto {
+  border-color: var(--acento);
+}
+
+.braco-moldura:has(svg.ativo) .braco-canto-1 {
+  transform: translate(3px, 3px);
+}
+
+.braco-moldura:has(svg.ativo) .braco-canto-2 {
+  transform: translate(-3px, 3px);
+}
+
+.braco-moldura:has(svg.ativo) .braco-canto-3 {
+  transform: translate(3px, -3px);
+}
+
+.braco-moldura:has(svg.ativo) .braco-canto-4 {
+  transform: translate(-3px, -3px);
+}
+
+.braco-grade-linha {
+  fill: none;
+  stroke: var(--regra);
+  stroke-width: 0.5;
+  opacity: 0.6;
+}
+
+.braco-brilho-centro {
+  stop-color: var(--acento);
+  stop-opacity: 0.08;
+}
+
+.braco-brilho-borda {
+  stop-color: var(--acento);
+  stop-opacity: 0;
+}
+
+.braco-envelope {
+  fill: none;
+  stroke: var(--regra);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 7;
+  animation: tracejado 30s linear infinite;
+}
+
+@keyframes tracejado {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+
+.braco-chao {
+  stroke: var(--tinta);
+  stroke-width: 2;
+}
+
+.braco-marca {
+  stroke: var(--tinta-2);
+  stroke-width: 1;
+}
+
+.braco-rastro {
+  fill: none;
+  stroke: var(--rastro);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.6;
+  transition: stroke 0.4s ease;
+}
+
+[data-modo="portugal"] .braco-rastro {
+  stroke-width: 3;
+  opacity: 0.85;
+}
+
+.braco-mira {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.braco svg.ativo .braco-mira {
+  opacity: 1;
+}
+
+.braco-mira circle,
+.braco-mira line {
+  fill: none;
+  stroke: var(--acento);
+  stroke-width: 1.5;
+}
+
+.braco-base {
+  fill: var(--tinta);
+}
+
+.braco-faixa {
+  fill: var(--sinal);
+}
+
+.braco-elo {
+  stroke: var(--tinta);
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+
+.braco-elo-fino {
+  stroke-width: 20;
+}
+
+.braco-nucleo {
+  stroke: var(--acento);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke 0.4s ease;
+}
+
+.braco-junta {
+  fill: var(--sinal);
+  stroke: var(--tinta);
+  stroke-width: 3;
+}
+
+.braco-pino {
+  fill: var(--tinta);
+}
+
+.braco-pinca {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nata {
+  display: none;
+}
+
+.nata-massa {
+  fill: #c98a3c;
+  stroke: #7a4a17;
+  stroke-width: 1.5;
+}
+
+.nata-creme {
+  fill: #f6d465;
+}
+
+.nata-queimado {
+  fill: #5b3410;
+}
+
+.braco figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--tinta-2);
+}
+
+.braco-leitura {
+  font-family: var(--fonte-mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+.dica-toque {
+  display: none;
+}
+
+@media (hover: none) {
+  .dica-mouse {
+    display: none;
+  }
+
+  .dica-toque {
+    display: inline;
+  }
+}
+
+@media (max-width: 640px) {
+  .braco-id {
+    font-size: 0.62rem;
+  }
+
+  .braco figcaption {
+    font-size: 0.78rem;
+  }
+
+  .braco-leitura {
+    font-size: 0.7rem;
+  }
+}

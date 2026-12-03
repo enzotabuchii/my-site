@@ -8,7 +8,6 @@ export type Repo = {
 
 const USER = "enzotabuchii";
 
-// Usado se a API do GitHub estiver fora do ar ou no limite de requisições.
 const reserva: Repo[] = [
   { nome: "FIAP-PCAcP", descricao: null, linguagem: "Python", url: `https://github.com/${USER}/FIAP-PCAcP`, atualizado: null },
   { nome: "my-site", descricao: null, linguagem: "TypeScript", url: `https://github.com/${USER}/my-site`, atualizado: null },
@@ -31,7 +30,7 @@ export async function getRepos(limite = 6): Promise<Repo[]> {
   try {
     const res = await fetch(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=20`, {
       headers: { Accept: "application/vnd.github+json" },
-      next: { revalidate: 3600 }, // atualiza no máximo uma vez por hora
+      next: { revalidate: 3600 },
     });
     if (!res.ok) return reserva.slice(0, limite);
     const data = (await res.json()) as ApiRepo[];

@@ -1,5 +1,3 @@
-// Todo o texto do site mora aqui. Edite à vontade.
-
 export const perfil = {
   nome: ["Enzo", "Seiji", "Delgado", "Tabuchi"],
   nomeCompleto: "Enzo Seiji Delgado Tabuchi",
@@ -9,9 +7,11 @@ export const perfil = {
   empresa: "Instituto J&F",
   cidade: "São Paulo",
   github: "enzotabuchii",
-  // Foto do perfil do GitHub.
+  coordenadas: "32° 42′ 01.2″ N, 17° 08′ 03.2″ W",
   foto: "https://avatars.githubusercontent.com/u/158285125?v=4",
 };
+
+export const links = [{ nome: "GitHub", url: "https://github.com/enzotabuchii", handle: "@enzotabuchii" }];
 
 export const sobre = [
   "Trabalho como Analista de TI Jr no Instituto J&F, construindo e mantendo APIs e serviços de back-end. No dia a dia isso quer dizer Node.js, NestJS e TypeScript, conversando com MySQL, SQL Server e PostgreSQL.",
@@ -27,8 +27,6 @@ export const stack: { grupo: string; itens: string[] }[] = [
   { grupo: "Robótica e IA", itens: ["Arduino", "OpenCV", "Scikit-Learn", "Ollama"] },
 ];
 
-// Linha do tempo, da mais recente para a mais antiga.
-// Complete com as experiências do seu LinkedIn.
 export const carreira = [
   {
     quando: "Hoje",
@@ -76,7 +74,6 @@ export const projetos: { nome: string; papel: string; texto: string; tags: strin
   },
 ];
 
-// Mostradas no modo Portugal
 export const curiosidadesPortugal = [
   "A freguesia de Madalena do Mar foi fundada por Henrique Alemão, que na verdade seria Ladislau III, o Rei da Polónia. Após sobreviver à Batalha de Varna (1444), ele terá fugido e escondido a sua identidade, recebendo terras do descobridor João Gonçalves Zarco.",
   "Ao norte de Portugal, A Aldeia Nova do Barroso não nasceu organicamente. Ela foi planeada e construída de raiz em 1944 pela Junta de Colonização Interna de Salazar. O objetivo era povoar os terrenos baldios de Trás-os-Montes e criar casais agrícolas sustentáveis.",

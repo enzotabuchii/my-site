@@ -1,5 +1,6 @@
 "use client";
 
+import BotaoSom from "@/components/som/BotaoSom";
 import { useEffect, useState } from "react";
 
 const SECOES = [
@@ -7,6 +8,7 @@ const SECOES = [
   { id: "ferramentas", rotulo: "Ferramentas" },
   { id: "trajetoria", rotulo: "Trajetória" },
   { id: "projetos", rotulo: "Projetos" },
+  { id: "quiz", rotulo: "Quiz" },
 ];
 
 export default function Cabecalho() {
@@ -48,14 +50,17 @@ export default function Cabecalho() {
           </svg>
           <span>Tabuchi</span>
         </a>
-        <nav aria-label="Seções">
-          {SECOES.map((s, i) => (
-            <a key={s.id} href={`#${s.id}`} aria-current={ativa === s.id ? "true" : undefined}>
-              <span className="topo-num">0{i + 1}</span>
-              {s.rotulo}
-            </a>
-          ))}
-        </nav>
+        <div className="topo-direita">
+          <nav aria-label="Seções">
+            {SECOES.map((s, i) => (
+              <a key={s.id} href={`#${s.id}`} aria-current={ativa === s.id ? "true" : undefined}>
+                <span className="topo-num">0{i + 1}</span>
+                {s.rotulo}
+              </a>
+            ))}
+          </nav>
+          <BotaoSom />
+        </div>
       </div>
       <div className="topo-progresso" aria-hidden="true" />
     </header>

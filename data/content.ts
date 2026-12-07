@@ -81,3 +81,49 @@ export const curiosidadesPortugal = [
   "A ilha do Corvo no arquipélago de Açores, embora faça parte do território português e europeu, o Corvo assenta sobre a Placa Tectónica Americana, o que significa que se move milímetros por ano em direção oposta ao continente europeu.",
   "É muito comum ver flamingos na Ria de Aveiro. No entanto, uma curiosidade biológica local é que muitos deles são brancos ou muito claros, e não rosados. Isso acontece porque a dieta deles na ria é menos rica em pequenos crustáceos com betacaroteno.",
 ];
+
+// Quiz da seção 05. A primeira opção de cada pergunta é a certa; a ordem é embaralhada na tela.
+export const quiz: { id: string; pergunta: string; opcoes: string[]; explicacao: string }[] = [
+  {
+    id: "empresa",
+    pergunta: "Onde o Enzo trabalha hoje?",
+    opcoes: ["Instituto J&F", "GoodWe", "FIAP", "Orbimesh"],
+    explicacao: "Analista de TI Jr no Instituto J&F, cuidando de APIs e serviços de back-end.",
+  },
+  {
+    id: "framework",
+    pergunta: "Qual framework de back-end aparece no dia a dia dele?",
+    opcoes: ["NestJS", "Django", "Laravel", "Ruby on Rails"],
+    explicacao: "Node.js com NestJS e TypeScript, conversando com MySQL, SQL Server e PostgreSQL.",
+  },
+  {
+    id: "braco",
+    pergunta: "Quantos graus de liberdade tem o braço robótico lá do topo?",
+    opcoes: ["2", "3", "4", "6"],
+    explicacao: "Dois elos, duas juntas. A posição de cada uma sai da cinemática inversa a cada quadro.",
+  },
+  {
+    id: "challenge",
+    pergunta: "Com qual empresa foi o FIAP Challenge que ele liderou?",
+    opcoes: ["GoodWe", "Embraer", "Nubank", "Petrobras"],
+    explicacao: "A GoodWe fabrica inversores solares. O time era o 'Vencedores do Next', com cinco pessoas.",
+  },
+  {
+    id: "llm",
+    pergunta: "No Mission Control AI, qual modelo analisa a telemetria rodando local?",
+    opcoes: ["Llama 3.2", "GPT-4", "Gemini", "Mistral 7B"],
+    explicacao: "Um Llama 3.2 servido pelo Ollama, na própria máquina, sem depender de API externa.",
+  },
+  {
+    id: "visao",
+    pergunta: "Qual biblioteca ele estudou para dar 'olhos' a um robô?",
+    opcoes: ["OpenCV", "Pandas", "Three.js", "Socket.IO"],
+    explicacao: "OpenCV, para detecção e processamento de imagens.",
+  },
+  {
+    id: "coordenadas",
+    pergunta: "As coordenadas no rodapé apontam para onde?",
+    opcoes: ["Madalena do Mar, na Madeira", "Lisboa", "Porto", "Ponta Delgada, nos Açores"],
+    explicacao: "32° 42′ N, 17° 08′ W: Madalena do Mar, na costa sul da ilha da Madeira. Já experimentou clicar nelas?",
+  },
+];

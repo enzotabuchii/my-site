@@ -6,6 +6,7 @@ import EsferaArmilar from "@/components/portugal/EsferaArmilar";
 import Fogos from "@/components/portugal/Fogos";
 import { curiosidadesPortugal } from "@/data/content";
 import { ENTRADAS, EVENTO_PORTUGAL, type DetalhePortugal, type Entrada } from "@/lib/portugal/eventos";
+import { tocar } from "@/lib/som/sintetizador";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
@@ -103,6 +104,7 @@ export default function ModoPortugal() {
       setIndice(Math.floor(Math.random() * curiosidadesPortugal.length));
     };
 
+    tocar(siu ? "siu" : "fanfarra");
     if (ligadoRef.current) atualizar();
     else trocarTema(true, ponto, atualizar);
     ligadoRef.current = true;
@@ -117,6 +119,7 @@ export default function ModoPortugal() {
     if (!ligadoRef.current) return;
     ligadoRef.current = false;
     timers.current.forEach(clearTimeout);
+    tocar("adeus");
     trocarTema(false, ponto ?? { x: innerWidth / 2, y: innerHeight / 2 }, () => {
       setLigado(false);
       setAbertura(false);

@@ -14,6 +14,7 @@ import {
   type Pose,
 } from "@/lib/robo/cinematica";
 import { pontoNoContorno } from "@/lib/robo/contorno-portugal";
+import { atualizarServo, pararServo } from "@/lib/som/sintetizador";
 import { useEffect, useRef } from "react";
 
 const RASTRO = 48;
@@ -51,6 +52,7 @@ export default function BracoRobotico() {
     let modoAtual: Modo | null = null;
     let raf = 0;
     let visivel = true;
+    let anterior: Pose | null = null;
 
     const paraSvg = (clientX: number, clientY: number) => {
       const m = svg.getScreenCTM();
@@ -110,10 +112,19 @@ export default function BracoRobotico() {
       const suavidade = ocioso && portugal ? 0.35 : 0.14;
       atual.x += (alvo.x - atual.x) * suavidade;
       atual.y += (alvo.y - atual.y) * suavidade;
-      desenhar(resolver(atual.x, atual.y), portugal ? RASTRO_PORTUGAL : RASTRO);
+      const pose = resolver(atual.x, atual.y);
+      desenhar(pose, portugal ? RASTRO_PORTUGAL : RASTRO);
+
+      // O servo só zune quando é a pessoa que conduz o braço; no modo automático ele fica quieto.
+      const giro = anterior ? Math.abs(pose.q1 - anterior.q1) + Math.abs(pose.q2 - anterior.q2) : 0;
+      atualizarServo(ocioso ? 0 : giro);
+      anterior = pose;
     };
 
-    const observador = new IntersectionObserver(([e]) => (visivel = e.isIntersecting));
+    const observador = new IntersectionObserver(([e]) => {
+      visivel = e.isIntersecting;
+      if (!visivel) pararServo();
+    });
     observador.observe(svg);
 
     if (reduzir) {
@@ -145,6 +156,7 @@ export default function BracoRobotico() {
 
     return () => {
       cancelAnimationFrame(raf);
+      pararServo();
       svg.removeEventListener("pointermove", mover);
       svg.removeEventListener("pointerdown", mover);
       svg.removeEventListener("pointerenter", entrar);

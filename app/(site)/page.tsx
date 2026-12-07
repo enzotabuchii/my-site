@@ -6,6 +6,8 @@ import Projetos from "@/components/site/Projetos";
 import Rodape from "@/components/site/Rodape";
 import Sobre from "@/components/site/Sobre";
 import Trajetoria from "@/components/site/Trajetoria";
+import SecaoQuiz from "@/components/quiz/SecaoQuiz";
+import Sons from "@/components/som/Sons";
 import Revelador from "@/components/ui/Revelador";
 import { getRepos } from "@/lib/github";
 
@@ -26,10 +28,12 @@ export default async function Home() {
         <Ferramentas />
         <Trajetoria />
         <Projetos repos={repos} />
+        <SecaoQuiz />
       </main>
       <Rodape />
       <Revelador />
       <ModoPortugal />
+      <Sons />
     </>
   );
 }

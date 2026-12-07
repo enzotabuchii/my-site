@@ -1,5 +1,6 @@
 "use client";
 
+import { tocar } from "@/lib/som/sintetizador";
 import { useEffect, useRef } from "react";
 
 const CORES = ["#046a38", "#da291c", "#ffd100", "#ffffff", "#1f9d55"];
@@ -25,6 +26,7 @@ export default function Fogos({ origem }: { origem: { x: number; y: number } }) 
 
     const particulas: Particula[] = [];
     const explodir = (x: number, y: number, quantidade: number, forca: number) => {
+      tocar("estouro");
       for (let i = 0; i < quantidade; i++) {
         const angulo = (Math.PI * 2 * i) / quantidade + Math.random() * 0.2;
         const velocidade = forca * (0.4 + Math.random() * 0.6);

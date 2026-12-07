@@ -127,3 +127,36 @@ export const quiz: { id: string; pergunta: string; opcoes: string[]; explicacao:
     explicacao: "32° 42′ N, 17° 08′ W: Madalena do Mar, na costa sul da ilha da Madeira. Já experimentou clicar nelas?",
   },
 ];
+
+// Estações da rádio (botão ♪ no canto da tela). Cada uma é uma playlist pública do Spotify:
+// para trocar, copie o link da playlist no Spotify e cole aqui só o código depois de /playlist/.
+export const estacoes: { id: string; nome: string; descricao: string; bandeira: string; playlist: string }[] = [
+  {
+    id: "rock-nacional",
+    nome: "Rock Nacional",
+    descricao: "Os clássicos do rock brasileiro dos anos 80, 90 e 2000.",
+    bandeira: "🇧🇷",
+    playlist: "5Me9UnTwWnPA2FuTgUKzIy",
+  },
+  {
+    id: "arraial",
+    nome: "Arraial",
+    descricao: "Música de festa portuguesa: Quim Barreiros, Emanuel e companhia.",
+    bandeira: "🇵🇹",
+    playlist: "6NMYZeFFMs8PFdlsqKyTRM",
+  },
+  {
+    id: "portugal-hoje",
+    nome: "Portugal Hoje",
+    descricao: "O que toca em Portugal agora: Calema, Bárbara Bandeira e outros.",
+    bandeira: "🇵🇹",
+    playlist: "5Fyd4vDNVL5JdJiLzgOLfY",
+  },
+  {
+    id: "rock-classico",
+    nome: "Rock Clássico",
+    descricao: "Queen, Led Zeppelin, AC/DC, Stones e o resto da turma.",
+    bandeira: "🎸",
+    playlist: "37i9dQZF1DWXRqgorJj26U",
+  },
+];

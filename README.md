@@ -31,6 +31,7 @@ components/
   portugal/               o easter egg
   quiz/                   o quiz da seção 05
   som/                    botão de som e o "tic" dos cliques
+  radio/                  a rádio (player do Spotify)
   acessos/                painel, tabela e login
   ui/                     utilitários visuais (revelação ao rolar)
 lib/
@@ -39,19 +40,25 @@ lib/
   som/                    sintetizador (Web Audio, sem arquivos de áudio)
   acessos/                armazenamento, autenticação, rastreador e formatação
   github.ts               repositórios recentes
-styles/                   base, site, robo, portugal, quiz e admin
+styles/                   base, site, robo, portugal, quiz, radio e admin
 data/content.ts           todos os textos
 ```
 
 ## Onde editar
 
-- `data/content.ts`: textos (sobre, ferramentas, trajetória, projetos, links, curiosidades, quiz).
+- `data/content.ts`: textos (sobre, ferramentas, trajetória, projetos, links, curiosidades, quiz) e as
+  estações da rádio. Para trocar uma playlist, cole o código que vem depois de `/playlist/` no link do Spotify.
   No quiz, a primeira opção de cada pergunta é a certa; a ordem é embaralhada na tela.
   O campo `perfil.foto` aponta para o avatar do GitHub; para trocar, coloque a imagem em `public/`.
 - `styles/base.css`: cores, fontes e curvas de animação (tokens no topo).
 - `lib/robo/cinematica.ts`: tamanho dos elos e o desenho automático do braço.
 
-## Som e quiz
+## Som, rádio e quiz
+
+O botão **Rádio**, no canto inferior esquerdo, abre um player do Spotify com quatro estações: Rock
+Nacional, Arraial (música de festa portuguesa), Portugal Hoje e Rock Clássico. O player só carrega
+quando alguém abre a rádio, e continua tocando com o painel fechado. Sem login no Spotify ele toca
+trechos de 30 segundos. No modo Portugal, o cartão tem um botão que põe o Arraial a tocar.
 
 O botão no cabeçalho liga o som, que começa desligado e lembra a escolha. Tudo é sintetizado na hora
 com a Web Audio API: um tic nos cliques, o zumbido do servo quando você conduz o braço (o tom segue a

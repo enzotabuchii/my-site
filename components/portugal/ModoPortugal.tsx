@@ -6,6 +6,7 @@ import EsferaArmilar from "@/components/portugal/EsferaArmilar";
 import Fogos from "@/components/portugal/Fogos";
 import { curiosidadesPortugal } from "@/data/content";
 import { ENTRADAS, EVENTO_PORTUGAL, type DetalhePortugal, type Entrada } from "@/lib/portugal/eventos";
+import { abrirRadio } from "@/lib/radio/eventos";
 import { tocar } from "@/lib/som/sintetizador";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -215,6 +216,10 @@ export default function ModoPortugal() {
             Outra curiosidade →
           </button>
         </div>
+
+        <button type="button" className="pt-musica" data-acesso="radio:arraial-pt" onClick={() => abrirRadio("arraial")}>
+          <span aria-hidden="true">♪</span> Pôr o arraial a tocar
+        </button>
 
         <footer className="pt-conquistas">
           <div className="pt-conquistas-linha">

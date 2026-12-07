@@ -8,6 +8,7 @@ import Sobre from "@/components/site/Sobre";
 import Trajetoria from "@/components/site/Trajetoria";
 import SecaoQuiz from "@/components/quiz/SecaoQuiz";
 import Sons from "@/components/som/Sons";
+import Radio from "@/components/radio/Radio";
 import Revelador from "@/components/ui/Revelador";
 import { getRepos } from "@/lib/github";
 
@@ -34,6 +35,7 @@ export default async function Home() {
       <Revelador />
       <ModoPortugal />
       <Sons />
+      <Radio />
     </>
   );
 }

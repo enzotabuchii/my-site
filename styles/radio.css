@@ -1,0 +1,266 @@
+.radio {
+  position: fixed;
+  left: max(1rem, env(safe-area-inset-left, 0px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+  z-index: 32;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.radio > * {
+  pointer-events: auto;
+}
+
+.radio-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.95rem 0.55rem 0.75rem;
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--papel);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -14px rgb(20 27 37 / 0.6);
+  transition: transform 0.35s var(--ease-mola), box-shadow 0.35s var(--ease-mola);
+  animation: surgir 0.9s var(--ease-saida) 1.4s both;
+}
+
+.radio-botao:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--sinal);
+}
+
+.radio-botao:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.radio-rotulo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+
+.radio-agora {
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--fonte-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sinal);
+}
+
+.radio-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 1rem;
+}
+
+.radio-eq span {
+  width: 3px;
+  height: 40%;
+  border-radius: 2px;
+  background: var(--sinal);
+}
+
+.radio-eq span:nth-child(2) {
+  height: 75%;
+}
+
+.radio-eq span:nth-child(3) {
+  height: 55%;
+}
+
+.radio-eq span:nth-child(4) {
+  height: 90%;
+}
+
+.radio-eq[data-tocando] span {
+  animation: radio-eq 0.9s ease-in-out infinite alternate;
+}
+
+.radio-eq[data-tocando] span:nth-child(2) {
+  animation-duration: 0.7s;
+  animation-delay: -0.3s;
+}
+
+.radio-eq[data-tocando] span:nth-child(3) {
+  animation-duration: 1.1s;
+  animation-delay: -0.5s;
+}
+
+.radio-eq[data-tocando] span:nth-child(4) {
+  animation-duration: 0.8s;
+  animation-delay: -0.2s;
+}
+
+@keyframes radio-eq {
+  from {
+    height: 15%;
+  }
+
+  to {
+    height: 100%;
+  }
+}
+
+.radio-painel {
+  width: min(22.5rem, calc(100vw - 2rem));
+  padding: 1rem 1rem 0.85rem;
+  border: 1px solid var(--regra);
+  border-radius: var(--raio-g);
+  background: var(--superficie);
+  box-shadow: 0 28px 60px -24px rgb(0 0 0 / 0.55);
+  transform-origin: 0 100%;
+  transition: opacity 0.3s ease, transform 0.45s var(--ease-mola), visibility 0s linear 0.45s;
+}
+
+.radio:not([data-aberto]) .radio-painel {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.92);
+}
+
+.radio[data-aberto] .radio-painel {
+  transition-delay: 0s;
+}
+
+.radio-cabeca {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.radio-titulo {
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.radio-sub {
+  font-size: 0.85rem;
+  color: var(--tinta-2);
+}
+
+.radio-fechar {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--regra);
+  border-radius: 50%;
+  background: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.radio-fechar:hover {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.radio-estacoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.85rem;
+}
+
+.radio-estacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--regra);
+  border-radius: 999px;
+  background: var(--papel);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-mola), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.radio-estacao:hover {
+  transform: translateY(-2px);
+  border-color: var(--acento);
+}
+
+.radio-estacao[aria-pressed="true"] {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.radio-descricao {
+  min-height: 2.6em;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--tinta-2);
+}
+
+.radio-player {
+  margin-top: 0.6rem;
+  height: 352px;
+  border-radius: 12px;
+  background: var(--papel-2);
+  overflow: hidden;
+}
+
+.radio-player iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.radio-nota {
+  margin-top: 0.55rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--tinta-3);
+}
+
+@media (prefers-color-scheme: dark) {
+  .radio-botao {
+    border-color: #0a0e14;
+    background: #0a0e14;
+    color: var(--tinta);
+    box-shadow: 0 0 0 1px var(--regra), 0 14px 30px -14px rgb(0 0 0 / 0.8);
+  }
+}
+
+@media (max-width: 640px) {
+  .radio {
+    left: 0.75rem;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  }
+
+  .radio-player {
+    height: 232px;
+  }
+
+  /* No celular o cartão do modo Portugal ocupa o rodapé da tela; ele tem o próprio botão de música. */
+  :root[data-pt] .radio:not([data-aberto]) .radio-botao {
+    display: none;
+  }
+
+  :root[data-pt] .radio[data-aberto] {
+    z-index: 40;
+  }
+}
